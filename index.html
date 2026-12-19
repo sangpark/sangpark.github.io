@@ -1,15 +1,54 @@
 ---
 layout: home
 ---
-<div class="home">
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">
-            {{ post.title }}
-            <div class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</div>
+<!-- Services -->
+<section class="page-section" id="services">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-heading text-uppercase">Services</h2>
+      <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
+    </div>
+    <div class="row text-center">
+      {% assign services = "bi-cart|E-Commerce,bi-laptop|Responsive Design,bi-lock|Web Security" | split: "," %}
+      {% for s in services %}{% assign parts = s | split: "|" %}
+      <div class="col-md-4 mb-5 mb-md-0">
+        <span class="service-icon"><i class="bi {{ parts[0] }}"></i></span>
+        <h4 class="my-3">{{ parts[1] }}</h4>
+        <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="page-section bg-light" id="portfolio">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-heading text-uppercase">Portfolio</h2>
+      <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
+    </div>
+    <div class="row">
+      {% assign items = "Threads|Illustration,Explore|Graphic Design,Finish|Identity,Lines|Branding,Southwest|Website Design,Window|Photography" | split: "," %}
+      {% for it in items %}{% assign parts = it | split: "|" %}
+      <div class="col-lg-4 col-sm-6 mb-4">
+        <div class="portfolio-item">
+          <a class="portfolio-link" href="#portfolio">
+            <div class="portfolio-hover">
+              <div class="portfolio-hover-content"><i class="bi bi-plus-lg"></i></div>
+            </div>
+            <!-- Placeholder: replace with <img class="img-fluid" src="..." alt="..."> -->
+            <div class="portfolio-placeholder ratio ratio-1x1">
+              <div><i class="bi bi-image"></i></div>
+            </div>
           </a>
-      </li>
-    {% endfor %}
-  </ul>
-</div>
+          <div class="portfolio-caption">
+            <div class="portfolio-caption-heading">{{ parts[0] }}</div>
+            <div class="portfolio-caption-subheading text-muted">{{ parts[1] }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

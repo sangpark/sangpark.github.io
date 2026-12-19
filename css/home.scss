@@ -1,0 +1,221 @@
+---
+# Home page styles (Agency-inspired). Front matter makes Jekyll compile this to /css/home.css
+---
+@charset "utf-8";
+
+$primary:      #ffc800;
+$dark:         #212529;
+$heading-font: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$serif-font:   "Roboto Slab", Georgia, serif;
+
+$bp-md: 768px;
+$bp-lg: 992px;
+
+html { scroll-padding-top: 4.5rem; scroll-behavior: smooth; }
+body { font-family: $serif-font; }
+
+h1, h2, h3, h4, h5, h6, .navbar, .btn { font-family: $heading-font; font-weight: 700; }
+
+// ---- Buttons ------------------------------------------------------------
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #{$primary};
+  --bs-btn-border-color: #{$primary};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #d9aa00;
+  --bs-btn-hover-border-color: #cca000;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #cca000;
+  --bs-btn-active-border-color: #cca000;
+  --bs-btn-focus-shadow-rgb: 255, 200, 0;
+}
+.btn-xl {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.125rem;
+  border-radius: .375rem;
+}
+
+// ---- Navbar -------------------------------------------------------------
+#mainNav {
+  padding: 1rem 0;
+  background-color: $dark;
+  transition: padding-top .3s ease-in-out, padding-bottom .3s ease-in-out, background-color .3s ease-in-out;
+
+  .navbar-brand {
+    color: $primary;
+    font-size: 1.5rem;
+    letter-spacing: .03em;
+  }
+  .navbar-toggler {
+    padding: .75rem;
+    font-size: .75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    border: 0;
+  }
+  .navbar-nav .nav-item .nav-link {
+    font-size: .95rem;
+    color: #fff;
+    letter-spacing: .0625em;
+    &:hover, &.active { color: $primary; }
+  }
+
+  @media (min-width: $bp-lg) {
+    padding: 1.5rem 0;
+    background-color: transparent;
+    border: none;
+
+    .navbar-brand { font-size: 1.75rem; }
+    .navbar-nav .nav-item { margin-right: 1rem; &:last-child { margin-right: 0; } }
+
+    &.navbar-shrink {
+      padding: 1rem 0;
+      background-color: $dark;
+      .navbar-brand { font-size: 1.5rem; }
+    }
+  }
+}
+
+// ---- Masthead / hero ----------------------------------------------------
+.masthead {
+  padding-top: 10.5rem;
+  padding-bottom: 6rem;
+  text-align: center;
+  color: #fff;
+  // Darken the bright skyline photo so white text stays readable
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .35)),
+    url("../images/background.jpg");
+  background-repeat: no-repeat;
+  background-attachment: scroll; // `fixed` is broken on iOS
+  background-position: center bottom;
+  background-size: cover;
+
+  .masthead-subheading {
+    font-family: $serif-font;
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+    margin-bottom: 25px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+  }
+  .masthead-heading {
+    font-family: $heading-font;
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 2.5rem;
+    margin-bottom: 50px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+  }
+
+  // Desktop: a banner sized to the ~3:1 photo, not the whole screen
+  @media (min-width: $bp-md) {
+    padding-top: 9rem;
+    padding-bottom: 6rem;
+
+    .masthead-subheading {
+      font-size: 2rem;
+      line-height: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .masthead-heading {
+      font-size: 3.75rem;
+      line-height: 3.75rem;
+      margin-bottom: 2.5rem;
+    }
+  }
+  @media (min-width: $bp-lg) {
+    padding-top: 11rem;
+    padding-bottom: 7rem;
+  }
+}
+
+// ---- Sections -----------------------------------------------------------
+.page-section {
+  padding: 6rem 0;
+
+  h2.section-heading { font-size: 2.5rem; margin-top: 0; margin-bottom: 1rem; }
+  h3.section-subheading {
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    font-family: $serif-font;
+    margin-bottom: 4rem;
+  }
+
+  @media (min-width: $bp-md) {
+    padding: 9rem 0;
+  }
+}
+
+// ---- Services -----------------------------------------------------------
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background-color: $primary;
+  color: #fff;
+  font-size: 3rem;
+}
+
+// ---- Portfolio ----------------------------------------------------------
+.portfolio-item {
+  max-width: 26rem;
+  margin-left: auto;
+  margin-right: auto;
+
+  .portfolio-link {
+    position: relative;
+    display: block;
+    margin: 0 auto;
+
+    .portfolio-hover {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba($primary, .9);
+      opacity: 0;
+      transition: opacity ease-in-out .25s;
+
+      .portfolio-hover-content {
+        font-size: 3rem;
+        color: #fff;
+      }
+    }
+    &:hover .portfolio-hover { opacity: 1; }
+  }
+
+  .portfolio-placeholder {
+    background-color: #dee2e6;
+    color: #adb5bd;
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+  }
+
+  .portfolio-caption {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: #fff;
+
+    .portfolio-caption-heading {
+      font-size: 1.5rem;
+      font-family: $heading-font;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+    .portfolio-caption-subheading {
+      font-style: italic;
+      font-family: $serif-font;
+    }
+  }
+}

@@ -9,6 +9,12 @@ title: "Hello"
 # Short bio or description (displayed in the header)
 description: Hello world
 
+# Home page hero (masthead) text
+hero:
+  subheading: Welcome!
+  heading: Things We Make
+  button: Tell Me More
+
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
 avatar: https://avatars1.githubusercontent.com/u/158148?v=4&s=40
 markdown: kramdown
@@ -70,9 +76,11 @@ kramdown:
     # Use existing pygments syntax highlighting css
     css_class: 'highlight'
 
-# # Set the Sass partials directory, as we're using @imports
-# sass:
-#   style: :expanded # You might prefer to minify using :compressed
+# The old stylesheet (css/main.scss) uses @import, which newer Sass warns about.
+# GitHub Pages' Sass doesn't support the replacement (@use), so just hide that warning.
+sass:
+  silence_deprecations:
+    - import
 
 # Use the following plug-ins
 plugins:
